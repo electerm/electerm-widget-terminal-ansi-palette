@@ -1,0 +1,115 @@
+{
+  "name": "electerm-widget-terminal-ansi-palette",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Enhance the 16 standard ANSI colors while keeping the terminal background, default text and cursor unchanged.",
+  "author": "Electerm",
+  "homepage": "https://github.com/electerm/electerm-widget-terminal-ansi-palette",
+  "tags": [
+    "terminal",
+    "theme",
+    "ansi",
+    "palette",
+    "color"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "electerm": {
+    "id": "terminal-ansi-palette",
+    "name": "Terminal ANSI Palette Enhancer",
+    "description": "Enhance the 16 standard ANSI colors while keeping the terminal background, default text and cursor unchanged.",
+    "version": "1.0.0",
+    "type": "instance",
+    "singleInstance": true,
+    "autoRun": true,
+    "persist": true,
+    "configs": [
+      {
+        "name": "style",
+        "label": "Palette",
+        "type": "select",
+        "description": "Choose vivid colors for emphasis or muted colors for a softer look.",
+        "required": true,
+        "default": "vivid",
+        "choices": [
+          {
+            "label": "Vivid",
+            "value": "vivid"
+          },
+          {
+            "label": "Muted",
+            "value": "muted"
+          }
+        ]
+      },
+      {
+        "name": "backgroundMode",
+        "label": "Background matching",
+        "type": "select",
+        "description": "Match the current background automatically or choose a palette for a specific background.",
+        "required": true,
+        "default": "auto",
+        "choices": [
+          {
+            "label": "Automatic",
+            "value": "auto"
+          },
+          {
+            "label": "For dark backgrounds",
+            "value": "dark"
+          },
+          {
+            "label": "For light backgrounds",
+            "value": "light"
+          }
+        ]
+      },
+      {
+        "name": "autoRun",
+        "label": "Start with Electerm",
+        "type": "boolean",
+        "description": "Apply these settings whenever Electerm starts.",
+        "default": true
+      }
+    ],
+    "assets": {
+      "js": [
+        "theme.js"
+      ],
+      "settings": [
+        "style",
+        "backgroundMode"
+      ]
+    },
+    "i18n": {
+      "zh_cn": {
+        "name": "终端 ANSI 色板增强",
+        "description": "增强终端的 16 种标准 ANSI 颜色，保留原有背景、默认文字和光标颜色。",
+        "configs": {
+          "style": {
+            "label": "色板",
+            "description": "选择鲜明色彩突出重点，或使用更柔和的色彩。",
+            "choices": {
+              "vivid": "鲜明",
+              "muted": "柔和"
+            }
+          },
+          "backgroundMode": {
+            "label": "背景适配",
+            "description": "自动适配当前背景，或手动选择适合深色或浅色背景的色板。",
+            "choices": {
+              "auto": "自动",
+              "dark": "适合深色背景",
+              "light": "适合浅色背景"
+            }
+          },
+          "autoRun": {
+            "label": "随 Electerm 启动",
+            "description": "每次启动 Electerm 时自动应用这些设置。"
+          }
+        }
+      }
+    }
+  }
+}
